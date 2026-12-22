@@ -125,6 +125,7 @@ h1,h2,h3{line-height:1.15;margin:0;font-family:var(--serif);font-weight:700}
 @media (prefers-reduced-motion:reduce){.pic:not(.one) img{animation:none}.pic:not(.one) img:first-child{display:none}}
 .tx{display:contents}.card.row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center;padding:12px}.card.row .tx{display:flex;flex-direction:column;gap:6px;min-width:0}
 .card.row h3{font-size:19px;line-height:1.2;margin:0}.card.row p{margin:0;font-size:15px;line-height:1.35}.card.row .sub{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:7px}.card.row .sub i{width:9px;height:9px;border-radius:50%;background:var(--mute)}.card.row .sub i.g{background:#2fb35e}.card.row .sub i.b{background:#4d8df0}
+.kol{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:8px}.kol button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;min-height:0}.kol b{font-size:16px}.kol span{font-size:14px;line-height:1.35;color:var(--mute);font-weight:400}.kol em{font-style:normal;font-size:13px;color:var(--mute);font-weight:600}.kol em.ok{color:light-dark(#1c7a40,#5fd08a)}.kol em.no{color:light-dark(#a35a00,#f0b35a)}
 .f3dall{position:absolute;right:10px;bottom:10px;z-index:3;font:600 13px/1 inherit;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:0 1px 4px var(--shadow);cursor:pointer}.f3dall[aria-pressed=true],.f3dwide[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}.f3dwide{position:absolute;left:10px;bottom:10px;z-index:3;font:600 13px/1 inherit;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:0 1px 4px var(--shadow);cursor:pointer}.f3d{position:relative;height:min(46vh,380px);border-radius:16px;background:var(--view);overflow:hidden;touch-action:none}.f3d>svg{width:100%;height:100%}
 .f3d.prep::after{content:'Pripremam 3D model…';position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 14px var(--sans);color:var(--mute)}
 .tplg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:4px 0 8px}.tpx summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line,#d5d9de);border-radius:12px;list-style:none}.tpx summary::-webkit-details-marker{display:none}.tpx summary::after{content:'▸';margin-left:auto;transition:transform .2s}.tpx[open] summary::after{transform:rotate(90deg)}
@@ -1372,7 +1373,7 @@ const P3={
  vrata:{dir:[-.22,.22,-1],door:true,f:[
   {shR:{ab:88,rot:-90},shL:{ab:88,rot:-90},elbR:{fx:92},elbL:{fx:92}},
   {root:{fx:-2},shR:{ab:88,fx:-24,rot:-90},shL:{ab:88,fx:-24,rot:-90},elbR:{fx:92},elbL:{fx:92},hipR:{fx:28},kneR:{fx:30},ankR:{pf:-10},hipL:{fx:-14},ankL:{pf:-8}}],tr:1500,hold:1500}};
-window.T3D={frameAt(ms){return frameAt(ms)},quizX(){return quiz},secN(){return secGrp.children.filter(c=>c.userData.cap).length+' '+Math.round(sec.ms)+'ms'},ctl,need(){need=true},nextQ(){nextQ()},C,topoList(){return TOPO},lmkAllX(){return lmkAll()},lmkMiss(){const A=lmkAll();return LMK.filter(l=>!A[l[2]]).map(l=>l[2])},lmk(id){const l=LMKI[id],bp=lmkBone(l[0],l[1]);if(!bp)return 0;if(!vis.bone){vis.bone=true;syncLayers()}lmkSel=id;pick(bp.id,false);lmkPick(id);return 1},topo(id){topoShow(id)},lmkList(){return Object.keys(lmkAll())},view(d){if(AN){AN.def.dir=d;animCam()}},poseAt(i,fr){if(!AN||!AN.F)return 0;let t=0;for(let j=0;j<i;j++)t+=AN.F[j].tr+AN.F[j].hold;AN.play=false;AN.ms=t+fr*AN.F[i].tr+(fr>=1?50:0);return AN.F.length},nF(){return AN&&AN.F?AN.F.length:0},get THREE(){return THREE},get fk(){return fk},get posed(){return posed},get AN(){return AN},get meshes(){return meshes},get P(){return P},get BI(){return BI},jump(i){if(AN){AN.play=false;animJump(i);AN.ms+=AN.F[i].tr+50;AN.play=true;setTimeout(()=>{AN&&(AN.play=false)},30)}},get from2D(){return from2D},get EX(){return EX},get P3(){return P3},get rig(){return rig},get G(){return AN&&AN.G}};
+window.T3D={get KOL(){return KOL},srsDue(){return srsDue()},items(a){return items(a)},kItems(k,a){return kItems(k,a)},setQ(q){quiz=q},get LMK(){return LMK},get ANAT(){return ANAT},frameAt(ms){return frameAt(ms)},quizX(){return quiz},secN(){return secGrp.children.filter(c=>c.userData.cap).length+' '+Math.round(sec.ms)+'ms'},ctl,need(){need=true},nextQ(){nextQ()},C,topoList(){return TOPO},lmkAllX(){return lmkAll()},lmkMiss(){const A=lmkAll();return LMK.filter(l=>!A[l[2]]).map(l=>l[2])},lmk(id){const l=LMKI[id],bp=lmkBone(l[0],l[1]);if(!bp)return 0;if(!vis.bone){vis.bone=true;syncLayers()}lmkSel=id;pick(bp.id,false);lmkPick(id);return 1},topo(id){topoShow(id)},lmkList(){return Object.keys(lmkAll())},view(d){if(AN){AN.def.dir=d;animCam()}},poseAt(i,fr){if(!AN||!AN.F)return 0;let t=0;for(let j=0;j<i;j++)t+=AN.F[j].tr+AN.F[j].hold;AN.play=false;AN.ms=t+fr*AN.F[i].tr+(fr>=1?50:0);return AN.F.length},nF(){return AN&&AN.F?AN.F.length:0},get THREE(){return THREE},get fk(){return fk},get posed(){return posed},get AN(){return AN},get meshes(){return meshes},get P(){return P},get BI(){return BI},jump(i){if(AN){AN.play=false;animJump(i);AN.ms+=AN.F[i].tr+50;AN.play=true;setTimeout(()=>{AN&&(AN.play=false)},30)}},get from2D(){return from2D},get EX(){return EX},get P3(){return P3},get rig(){return rig},get G(){return AN&&AN.G}};
 function exDef(e){const st=e.k=='istezanje',re=new RegExp('^('+[...new Set(e.t)].map(reEsc).join('|')+')$'),v=(e.B||e.A).v||'s';
  const X3=P3[e.id],frames=X3?X3.f.map((p,i)=>({p,tr:X3.tr||1400,hold:X3.hs?X3.hs[i]:X3.hold||(i?1300:700)})):e.ps?e.ps.map(p=>({p2:p,tr:900,hold:Math.max(700,p.d-900)})):[{p2:e.A,p:e.pA,hl:e.hA,tr:e.tr||1400,hold:700},{p2:e.B,p:e.pB,hl:e.hB,tr:e.tr||1400,hold:1300}];
  return {id:e.id,n:e.n,frames,ghost:true,pm:PALM[e.id],hl:X3?.hl||(st?{b:re}:{g:re}),wall:e.id=='vrata'?null:(()=>{for(const p of [e.B,e.A,...(e.ps||[])]){const w=p&&p.v!='f'&&(p.pr||[]).find(x=>x[0]=='wall');if(w)return (w[1]??0)>(p.x??100)?'front':'back'}return null})(),dir:X3?.dir||DIR3[e.id]||(v=='f'?[.12,.1,1]:PALM[e.id]=='w'?[-1,.12,-.3]:[-1,.12,.18]),table:X3?.table,back:X3?.back,door:X3?.door,reg:null,sys:['muscle','bone']}}
@@ -1624,17 +1625,17 @@ function torsoSheet(){const L=torso.lay,ch=(k,n,on)=>`<button data-tz="${k}" ari
  $('#tzx').onclick=()=>torsoOff();setSheetH()}
 // ---------- spremljeni pogledi ----------
 const NATIVE=!!(window.Capacitor?.isNativePlatform?.());
-const APPV='0.5',AUTHOR_MAIL='marko.frankovic@gmail.com';
+const APPV='0.6',AUTHOR_MAIL='marko.frankovic@gmail.com';
 // ---------- Pro (jednokratna kupnja preko Google Playa) ----------
 const PRO_ID='tijelo3d_pro',FREE_EX=new Set(['brada','kruzenje','macka','piriformis','koljeno','list','zapesce','disanje']),FREE_KR=new Set(['lakat','rame','medianus']),FREE_L=new Set(['muscle','bone','organ']),FREE_QK=new Set(['m','b']),QLIM=10;
 let PRO=NATIVE?!!(store.get('t3d-pro',false)||(window.T3D_DEV&&store.get('t3d-devpro',true))):!(window.T3D_WEB||/[?&]free=1/.test(location.search)),PRICE='7,99 €';
 const proLocked=el=>{if(PRO)return false;const d=el.dataset;
  if(d.ex)return !FREE_EX.has(d.ex);if(d.an)return !FREE_KR.has(d.an);if(d.l)return !FREE_L.has(d.l);
- if(d.sec||d.topo||d.tp||d.lm||d.lmk||d.qf||d.qt||d.mx||d.vi)return true;if(d.qty)return d.qty=='typ';
+ if(d.sec||d.topo||d.tp||d.lm||d.lmk||d.qf||d.qt||d.mx||d.kol||d.vi)return true;if(d.qty)return d.qty=='typ';
  if(d.qr){const T=TOP.find(t=>t[0]==d.qr);return !(T&&FREE_QK.has(T[2]))}
  if(d.id&&P[d.id])return !FREE_L.has(P[d.id].s);
  return /^(tzb|qmix|qmiss|qlr|qlf|qtp|qkl|pbgo|vsave)$/.test(el.id)||el.matches('.vwd>summary')};
-const PROSEL='[data-ex],[data-an],[data-l],[data-sec],[data-topo],[data-tp],[data-lm],[data-lmk],[data-qf],[data-qt],[data-qr],[data-mx],[data-vi],[data-qty],#sc [data-id],#res [data-id],#tzb,#qmix,#qmiss,#qlr,#qlf,#qtp,#qkl,#pbgo,#vsave,.vwd>summary';
+const PROSEL='[data-ex],[data-an],[data-l],[data-sec],[data-topo],[data-tp],[data-lm],[data-lmk],[data-qf],[data-qt],[data-qr],[data-mx],[data-kol],[data-vi],[data-qty],#sc [data-id],#res [data-id],#tzb,#qmix,#qmiss,#qlr,#qlf,#qtp,#qkl,#pbgo,#vsave,.vwd>summary';
 let lkT=0;function markLocks(){lkT=0;for(const el of document.querySelectorAll(PROSEL)){const l=proLocked(el);el.classList.toggle('lk',l)}}
 new MutationObserver(()=>{if(!PRO&&!lkT)lkT=requestAnimationFrame(markLocks)}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{if(PRO)return;const el=e.target.closest&&e.target.closest(PROSEL);if(el&&proLocked(el)){e.preventDefault();e.stopImmediatePropagation();proOpen()}},true);
@@ -1761,8 +1762,9 @@ function linkNerves(txt){let h=esc(txt);for(const l of Object.keys(nerveLats()).
 function musclesOf(p){const k=nkey(p.lat);if(!k||!/^n /.test(k))return [];const out=[];for(const [b,a] of Object.entries(ANAT.m))if(nkey(a.n).includes(k))out.push(b);return out}
 function goNerve(l){const ids=(nerveLats()[l]||[]);if(!ids.length)return;if(!vis.nerve){vis.nerve=true;syncLayers()}sel=new Set(ids);apply();focusOn(ids);sheet(P[ids[0]])}
 function goMuscle(b){const p=Object.values(P).find(x=>x.s=='muscle'&&x.b==b&&x.side!='L')||Object.values(P).find(x=>x.s=='muscle'&&x.b==b);if(p)pick(p.id)}
-function stuBlock(p){const a=ANAT.m[p.b],b=ANAT.b[p.b];
- if(p.src=='za'){const ms=p.s=='nerve'?musclesOf(p):p.s=='attach'?Object.entries(ANAT.m).filter(([b,x])=>nkey(shortLat(x.lat))==nkey(p.lat)).map(([b])=>b):[],vein=/vein|venous|sinus|plexus/.test(p.en);return `<div class="stu">${p.fn?`<div><b>${p.s=='nerve'&&/ZN/.test(p.id)?'Inervira, osjet':p.s=='vessel'?(vein?'Odvodi':'Opskrbljuje'):'Opis'}</b><span>${esc(p.fn)}</span></div>`:''}${ms.length?`<div><b>Mišići u atlasu</b><span>${ms.map(m=>`<button class="nl" data-nm="${esc(m)}">${esc(shortLat(ANAT.m[m].lat)||m)}</button>`).join(' ')}</span></div>`:''}<span class="gh">${{vessel:'Žile',joint:'Sveze',lymph:'Limfni sustav',attach:'Hvatišta',fascia:'Fascije i burze'}[p.s]||(/ZN/.test(p.id)?'Živci':'Model')}: Z-Anatomy (CC BY-SA 4.0), latinski nazivi prema Terminologia Anatomica. Opis iz standardne literature – provjeri.</span></div>`}
+function stuBlock(p){const a=ANAT.m[p.b],b=ANAT.b[p.b],ds=!a&&!b&&!p.fn&&(ANAT.d||{})[p.b];
+ if(ds)return `<div class="stu"><div><b>Opis</b><span>${esc(ds)}</span></div><span class="gh">Opis iz standardne literature, provjeri.${p.src=='za'?' Model: Z-Anatomy (CC BY-SA 4.0).':''}</span></div>`;
+ if(p.src=='za'&&!a&&!b){const ms=p.s=='nerve'?musclesOf(p):p.s=='attach'?Object.entries(ANAT.m).filter(([b,x])=>nkey(shortLat(x.lat))==nkey(p.lat)).map(([b])=>b):[],vein=/vein|venous|sinus|plexus/.test(p.en);return `<div class="stu">${p.fn?`<div><b>${p.s=='nerve'&&/ZN/.test(p.id)?'Inervira, osjet':p.s=='vessel'?(vein?'Odvodi':'Opskrbljuje'):'Opis'}</b><span>${esc(p.fn)}</span></div>`:''}${ms.length?`<div><b>Mišići u atlasu</b><span>${ms.map(m=>`<button class="nl" data-nm="${esc(m)}">${esc(shortLat(ANAT.m[m].lat)||m)}</button>`).join(' ')}</span></div>`:''}<span class="gh">${{vessel:'Žile',joint:'Sveze',lymph:'Limfni sustav',attach:'Hvatišta',fascia:'Fascije i burze'}[p.s]||(/ZN/.test(p.id)?'Živci':'Model')}: Z-Anatomy (CC BY-SA 4.0), latinski nazivi prema Terminologia Anatomica. Opis iz standardne literature – provjeri.</span></div>`}
  if(a)return `<div class="stu"><span class="gh">${esc(a.g)}</span><div><b>Polazište</b><span>${esc(a.o)}</span></div><div><b>Hvatište</b><span>${esc(a.i)}</span></div><div><b>Funkcija</b><span>${esc(a.f)}</span></div><div><b>Inervacija</b><span>${linkNerves(a.n)}</span></div>${a.src?'<span class="gh">Iz standardne literature, nije iz skripte – provjeri.</span>':''}</div>`;
  if(b)return `<div class="stu"><span class="gh">${esc(b.g)}</span><div><b>Obilježja</b><span>${esc(b.d)}</span></div>${b.src?'<span class="gh">Iz standardne literature, nije iz skripte – provjeri.</span>':''}</div>`;
  return ''}
@@ -1930,7 +1932,7 @@ setInterval(()=>{if(!run||run.pause)return;const now=performance.now();if(now-ru
 // ---------- navigacija ----------
 // ---------- ispit ----------
 let quiz=null;
-const TOP=[['glava','Glava','m',g=>g.startsWith('Glava')],['vrat','Vrat','m',g=>g.startsWith('Vrat')],['prsa','Prsni koš','m',g=>g.startsWith('Prsni')],['leda','Leđa','m',g=>g.startsWith('Leđa')],['trbuh','Trbuh','m',g=>g.startsWith('Trbuh')],['zdjelica','Zdjelica','m',g=>g.startsWith('Zdjelica')],['ruka','Rame i ruka','m',g=>/^(Rame|Nadlaktica|Podlaktica|Šaka)/.test(g)],['noga','Kuk i noga','m',g=>/^(Kuk|Natkoljenica|Potkoljenica|Stopalo)/.test(g)],['kosti','Kosti trupa','b',g=>!g.startsWith('Kosti udova')],['kostiu','Kosti udova','b',g=>g.startsWith('Kosti udova')],
+const TOP=[['glava','Glava','m',g=>g.startsWith('Glava')],['vrat','Vrat','m',g=>g.startsWith('Vrat')],['prsa','Prsni koš','m',g=>g.startsWith('Prsni')],['leda','Leđa','m',g=>g.startsWith('Leđa')],['trbuh','Trbuh','m',g=>g.startsWith('Trbuh')],['zdjelica','Zdjelica','m',g=>g.startsWith('Zdjelica')],['ruka','Rame i ruka','m',g=>/^(Rame|Nadlaktica|Podlaktica|Šaka)/.test(g)],['noga','Kuk i noga','m',g=>/^(Kuk|Natkoljenica|Potkoljenica|Stopalo)/.test(g)],['kosti','Kosti trupa i lubanje','b',g=>!g.startsWith('Kosti udova')],['kostiu','Kosti udova','b',g=>g.startsWith('Kosti udova')],
  ['organi','Organi i osjetila','organ',p=>p.s=='organ'&&!/omentum|pleura|mucosa|mesocolon|meso-|taenia|nsn$/.test(p.b)],
  ['mozak','Mozak i leđna moždina','nerve',p=>p.s=='nerve'&&!/ZN\d/.test(p.id)],
  ['limfa','Limfni sustav','lymph',p=>p.s=='lymph'],['hvat','Hvatišta mišića','attach',p=>p.s=='attach'],
@@ -1984,7 +1986,20 @@ const KLIN=[
  ['trup','Ošit inervira:',['n. phrenicus (C3–C5)','nn. intercostales','n. vagus','n. accessorius'],'Zato se bol od nadražaja ošita prenosi u rame (dermatomi C3–C5).'],
  ['trup','Lumbalna punkcija kod odraslih radi se između L3/L4 ili L4/L5 jer:',['leđna moždina završava oko L1–L2','tamo nema duralne vreće','su tamo kralješci najširi','tamo nema živčanih korijena'],'Ispod L2 u duralnoj vreći su samo korijeni cauda equina, koji se odmaknu od igle.'],
  ['trup','Hernija diska L4/L5 najčešće pritišće korijen:',['L5','L4','S1','L3'],'U lumbalnoj kralježnici disk obično pritišće korijen koji izlazi jedan segment niže.'],
- ['trup','Bol iz žučnog mjehura često se prenosi u:',['desno rame','lijevu ruku','prepone','pupak lijevo'],'Upaljeni žučnjak nadražuje ošit (n. phrenicus, C3–C5), pa se bol osjeti u ramenu.']];
+ ['trup','Bol iz žučnog mjehura često se prenosi u:',['desno rame','lijevu ruku','prepone','pupak lijevo'],'Upaljeni žučnjak nadražuje ošit (n. phrenicus, C3–C5), pa se bol osjeti u ramenu.'],
+ ['trup','Udahnuto strano tijelo najčešće ulazi u:',['desnu glavnu dušnicu','lijevu glavnu dušnicu','jednjak','lijevi gornji režanj'],'Desna glavna dušnica kraća je, šira i okomitija od lijeve.'],
+ ['trup','Začepljenje r. interventricularis anterior (LAD) najviše oštećuje:',['prednju stijenku lijeve klijetke i prednji dio pregrade','stražnju stijenku lijeve klijetke','desnu pretklijetku','bočnu stijenku desne klijetke'],'LAD je grana lijeve koronarne arterije i najčešće je mjesto začepljenja.'],
+ ['trup','Varikokela je češća lijevo jer lijeva v. testicularis:',['ulazi pod pravim kutom u v. renalis sinistra','ulazi izravno u v. cava inferior','nema zalistaka, a desna ih ima','prolazi kroz femoralni kanal'],'Desna v. testicularis ulijeva se koso, izravno u v. cava inferior.'],
+ ['trup','Ulkus stražnje stijenke početnog dijela dvanaesnika može nagristi:',['a. gastroduodenalis','a. mesenterica inferior','a. splenica','a. renalis dextra'],'A. gastroduodenalis prolazi neposredno iza prvog dijela dvanaesnika.'],
+ ['trup','Pri operaciji maternice mokraćovod je ugrožen jer prolazi:',['ispod a. uterina','iznad a. uterina','kroz lig. teres uteri','ispred mokraćnog mjehura'],'Pomaže rečenica „voda teče ispod mosta”: mokraćovod ispod arterije.'],
+ ['trup','Aneurizma luka aorte može dati promuklost jer pritišće:',['lijevi n. laryngeus recurrens','desni n. laryngeus recurrens','n. phrenicus dexter','n. laryngeus superior'],'Lijevi povratni živac zavija ispod luka aorte, a desni ispod a. subclavia dextra.'],
+ ['glava','Adenom hipofize koji odozdo pritišće chiasma opticum daje:',['bitemporalnu hemianopsiju','homonimnu hemianopsiju','sljepoću jednog oka','ispad donjih kvadranata'],'U hijazmi se križaju vlakna iz nazalnih polovica mrežnica, koja nose temporalna vidna polja.'],
+ ['glava','Aneurizma a. communicans posterior najčešće pritišće:',['n. oculomotorius','n. abducens','n. opticus','n. trigeminus'],'Nastaju ptoza, oko okrenuto dolje i van te široka zjenica.'],
+ ['glava','Hitni prolaz u dišni put (konikotomija) radi se kroz:',['lig. cricothyroideum medianum','membrana thyrohyoidea','2. hrskavicu dušnika','isthmus štitnjače'],'Sveza između štitne i prstenaste hrskavice plitka je i lako se pipa.'],
+ ['glava','Kod središnje kljenuti n. facialis (npr. moždani udar) očuvana je pokretljivost:',['čela','usnog kuta','obraza','platizme'],'Dio jezgre za čelo prima vlakna obiju hemisfera. Kod periferne kljenuti ispada cijela polovica lica.'],
+ ['glava','Infekcija gornje usne može se venama proširiti u:',['sinus cavernosus','sinus sagittalis superior','v. azygos','sinus maxillaris'],'V. facialis preko v. angularis i očnih vena povezana je s kavernoznim sinusom.'],
+ ['noga','Mortonov neurom najčešće nastaje između glava:',['3. i 4. kosti donožja','1. i 2. kosti donožja','4. i 5. kosti donožja','talusa i kalkaneusa'],'Zajednički plantarni živac prsta uklješten je uz duboku poprečnu metatarzalnu svezu.'],
+ ['noga','Kod prijeloma vrata bedrene kosti glava može odumrijeti jer su prekinute grane:',['a. circumflexa femoris medialis','a. poplitea','a. epigastrica inferior','a. glutea superior'],'Žile idu uz vrat femura unutar čahure; grana kroz lig. capitis femoris u odraslih je nedovoljna.']];
 const TOPQ={axilla:{s:['a. axillaris','v. axillaris','plexus brachialis','n. thoracicus longus','limfni čvorovi pazuha'],g:['m. pectoralis major','m. subscapularis','m. serratus anterior','m. latissimus dorsi']},
  cubitalis:{s:['tetiva m. biceps brachii','a. brachialis','n. medianus'],g:['m. brachioradialis','m. pronator teres','m. brachialis (dno)']},
  karpalni:{s:['n. medianus','tetive m. flexor digitorum superficialis','tetive m. flexor digitorum profundus','tetiva m. flexor pollicis longus'],g:['retinaculum flexorum','kosti zapešća']},
@@ -1995,19 +2010,50 @@ const TOPQ={axilla:{s:['a. axillaris','v. axillaris','plexus brachialis','n. tho
  ingvinalni:{s:['funiculus spermaticus / lig. teres uteri','n. ilioinguinalis'],g:['aponeuroza m. obliquus externus','lig. inguinale (dno)','fascia transversalis']},
  vratstr:{s:['n. accessorius','v. jugularis externa','trunci plexus brachialis'],g:['m. sternocleidomastoideus','m. trapezius','clavicula']},
  ischiad:{s:['m. piriformis','n. ischiadicus','n. pudendus','a. i n. gluteus superior'],g:['incisura ischiadica major','lig. sacrospinale','lig. sacrotuberale']}};
+// kolokviji redom gradiva; r = dio tijela (ANAT.r), k = klinička pitanja, tp = topografske regije
+const KOL=[
+ {id:'kosti',n:'Kosti, zglobovi i sveze',d:'Kosti cijelog tijela, oznake na kostima i sveze',a:{kosti:3,kostiu:3,oznake:3,sveze:1}},
+ {id:'gu',n:'Gornji ud',d:'Rame, ruka i šaka: mišići, kosti, žile, živci, regije i klinika',r:'gu',k:'ruka',tp:['axilla','cubitalis','karpalni'],a:{ruka:4,kostiu:1.5,oznake:1.5,zile:1.5,zivci:1.5,regije:1.5,klinika:2}},
+ {id:'du',n:'Donji ud',d:'Kuk, noga i stopalo: mišići, kosti, žile, živci, regije i klinika',r:'du',k:'noga',tp:['femorale','adduktorni','poplitea','tarzalni','ischiad'],a:{noga:4,kostiu:1.5,oznake:1.5,zile:1.5,zivci:1.5,regije:1.5,klinika:2}},
+ {id:'tr',n:'Trup i zdjelica',d:'Prsni koš, leđa, trbuh i zdjelica',r:'tr',k:'trup',tp:['ingvinalni'],a:{prsa:1.5,leda:2,trbuh:1.5,zdjelica:1,kosti:2,zile:2,zivci:1,klinika:2}},
+ {id:'gv',n:'Glava i vrat',d:'Lubanja, mimični i žvačni mišići, vrat, moždani živci i žile',r:'gv',k:'glava',tp:['vratstr'],a:{glava:2.5,vrat:2,kosti:2,zile:1.5,zivci:2,klinika:2}},
+ {id:'org',n:'Unutarnji organi i osjetila',d:'Organi prsnog koša, trbuha i zdjelice, oko, uho i limfni sustav',a:{organi:5,limfa:1}},
+ {id:'ziv',n:'Živčani sustav',d:'Mozak, moždano deblo, leđna moždina i živci',a:{mozak:4,zivci:3}}];
+const kReg=(it,r)=>it.keys.some(b=>(ANAT.r||{})[b]==r);
+function kItems(K,a){const c=quiz.kp=quiz.kp||{};if(c[a])return c[a];let L=items(a).filter(present);if(K.r&&!['m'].includes(L[0]?.t))L=L.filter(it=>kReg(it,K.r));return c[a]=L}
+function askKol(){const q=quiz,K=q.kol,E=Object.entries(K.a);let r=Math.random()*E.reduce((s,e)=>s+e[1],0),a=E[0][0];for(const [k,w] of E){r-=w;if(r<=0){a=k;break}}q.area=a;
+ if(a=='klinika')return askKlin(a,K.k);if(a=='regije')return askTopo(a,K.tp);
+ if(a=='oznake'){q.lm=q.lm||(()=>{const L=lmkAll();return LMK.filter(l=>L[l[2]]&&(!K.r||(ANAT.r||{})[l[0]]==K.r))})();if(q.lm.length>3)return askLmkR(a);a=E[0][0]}
+ const L=kItems(K,a),seen=q.seen=q.seen||new Set(),F=L.filter(x=>!seen.has(x.lat));if(L.length<4||!F.length)return askKlinOr(K);const it=pickW(F);seen.add(it.lat);it.area=a;q.list=L;
+ if(it.t=='m'&&Math.random()<.45)return askField(it,a);return askRecog(it,a)}
+function askKlinOr(K){if(K.k)return askKlin('klinika',K.k);const a=Object.keys(K.a)[0];quiz.seen=new Set();const it=pickW(kItems(K,a));it.area=a;quiz.list=kItems(K,a);return askRecog(it,a)}
 const XA={oznake:['Oznake na kostima','oznaka'],regije:['Topografske regije','pitanja'],klinika:['Klinička anatomija','pitanja']};
 const areaN=a=>(TOP.find(x=>x[0]==a)||[0,XA[a]?.[0]||a])[1];
 function stat(a,ok){const S=store.get('t3d-stat',{}),s=S[a]=S[a]||{n:0,ok:0};s.n++;if(ok)s.ok++;store.set('t3d-stat',S)}
-function mark(lat,ok,a){const miss=store.get('t3d-miss',{});miss[lat]=Math.max(0,(miss[lat]||0)+(ok?-1:1));if(!miss[lat])delete miss[lat];store.set('t3d-miss',miss);if(a)stat(a,ok)}
+// ponavljanje s razmakom: točan odgovor odgađa strukturu za 1, 3, 7, 16 pa 35 dana, netočan je vraća na danas
+const SRI=[1,3,7,16,35],today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+function srsMark(k,ok){const R=store.get('t3d-srs',{}),c=R[k],d=today();if(!c){R[k]=ok?[2,d+SRI[1]]:[0,d]}else if(ok){const b=Math.min(5,c[0]+1);R[k]=[b,d+SRI[b-1]]}else R[k]=[0,d];store.set('t3d-srs',R)}
+function srsAll(){const R=store.get('t3d-srs',{});for(const k in store.get('t3d-miss',{}))if(!R[k])R[k]=[0,0];return R}
+let itIx=null;function itemOf(lat){if(!itIx){itIx={};for(const T of TOP)for(const it of items(T[0]))if(!itIx[it.lat]){it.area=T[0];itIx[it.lat]=it}}return itIx[lat]}
+function srsDue(){if(!meshes.length)return [];const R=srsAll(),d=today(),A=lmkAll();return Object.keys(R).filter(k=>R[k][1]<=d&&(k.startsWith('lmk:')?A[k.slice(4)]:itemOf(k)&&present(itemOf(k)))).sort((a,b)=>R[a][0]-R[b][0])}
+function srsNext(){const R=srsAll(),d=today(),n=Object.values(R).filter(c=>c[1]>d).map(c=>c[1]-d);return n.length?Math.min(...n):0}
+function askSrs(){const q=quiz;if(!q.queue.length)return endQuiz();const k=q.queue.shift();q.key=k;
+ if(k.startsWith('lmk:')){const A=lmkAll();q.lm=LMK.filter(l=>A[l[2]]);q.one=LMKI[k.slice(4)];return askLmkR('oznake')}
+ const it=itemOf(k);if(it.t=='m'&&Math.random()<.35)return askField(it,it.area);return askRecog(it,it.area)}
+function mark(lat,ok,a){srsMark(lat,ok);const miss=store.get('t3d-miss',{});miss[lat]=Math.max(0,(miss[lat]||0)+(ok?-1:1));if(!miss[lat])delete miss[lat];store.set('t3d-miss',miss);if(a)stat(a,ok)}
 const pct=s=>s&&s.n?Math.round(100*s.ok/s.n):null;
 const bar=s=>s&&s.n?`<span class="qpb" title="${s.ok} od ${s.n} točno"><i style="width:${pct(s)}%"></i></span><span class="qpp">${pct(s)} % točno · ${s.n} odgovora</span>`:'<span class="qpp">još nisi vježbao</span>';
 let mixSel=new Set(store.get('t3d-mixsel',['ruka','noga','klinika']));
-function renderQ(){const el=$('#qlist');if(!el||!Object.keys(ANAT.m).length)return;const miss=store.get('t3d-miss',{}),S=store.get('t3d-stat',{});
- const tot=Object.values(S).reduce((a,s)=>({n:a.n+s.n,ok:a.ok+s.ok}),{n:0,ok:0}),nm=missItems().length,areas=TOP.filter(T=>T[2] in ANAT||items(T[0]).length);
+function renderQ(){itIx=null;const el=$('#qlist');if(!el||!Object.keys(ANAT.m).length)return;const miss=store.get('t3d-miss',{}),S=store.get('t3d-stat',{});
+ const tot=Object.values(S).reduce((a,s)=>({n:a.n+s.n,ok:a.ok+s.ok}),{n:0,ok:0}),due=srsDue().length,srsN=srsNext(),areas=TOP.filter(T=>T[2] in ANAT||items(T[0]).length);
  const worst=Object.entries(S).filter(([a,s])=>s.n>=5).sort((a,b)=>pct(a[1])-pct(b[1])).slice(0,3);
  const head=`<div class="card qwide"><h3>Tvoj napredak</h3>${bar(tot.n?tot:null)}${worst.length?`<p class="hint" style="margin:8px 0 0;font-size:14px">Najslabije: ${worst.map(([a,s])=>`${esc(areaN(a))} ${pct(s)} %`).join(', ')}</p>`:''}
-  <div class="row">${nm?`<button class="pri" id="qmiss">Ponovi promašeno (${nm})</button>`:'<span class="hint" style="font-size:14px">Promašene strukture skupljat će se ovdje za ponavljanje.</span>'}${tot.n?'<button id="qreset">Poništi statistiku</button>':''}</div></div>
- <div class="card qwide"><h3>Probni kolokvij</h3><p class="hint" style="margin:0 0 8px;font-size:14px">20 mješovitih pitanja iz odabranih područja: prepoznavanje na modelu, polazište i hvatište, oznake na kostima, regije i klinika. Na kraju vidiš rezultat po područjima.</p>
+  ${tot.n?'<div class="row"><button id="qreset">Poništi statistiku</button></div>':''}</div>
+ <div class="card qwide"><h3>Ponavljanje za danas</h3><p class="hint" style="margin:0 0 8px;font-size:14px">${due?`Čeka te <b>${due}</b> ${due%10==1&&due%100!=11?'struktura':due%10>1&&due%10<5&&!(due%100>11&&due%100<15)?'strukture':'struktura'}.`:srsN?`Za danas je sve ponovljeno. Sljedeće ponavljanje: ${srsN==1?'sutra':'za '+srsN+' dana'}.`:'Kad riješiš prva pitanja, app će ih ponovno pitati u pravo vrijeme.'} Pogrešno se vraća isti dan, a točno za 1, 3, 7, 16 pa 35 dana.</p>
+  ${due?`<div class="row"><button class="pri" id="qmiss">Ponovi${due>30?' (prvih 30)':''}</button></div>`:''}</div>
+ <div class="card qwide"><h3>Kolokviji po gradivu</h3><p class="hint" style="margin:0 0 4px;font-size:14px">Po 20 pitanja iz jedne cjeline, redom kojim se obično uči. Prag za prolaz je 60 %.</p>
+  <div class="kol">${KOL.map((K,i)=>{const r=(store.get('t3d-kol',{}))[K.id];return `<button data-kol="${K.id}"><b>${i+1}. ${esc(K.n)}</b><span>${esc(K.d)}</span><em class="${r?(r.best>=60?'ok':'no'):''}">${r?`Najbolje ${r.best} %`:'Još nije riješen'}</em></button>`}).join('')}</div></div>
+ <div class="card qwide"><h3>Kolokvij po izboru</h3><p class="hint" style="margin:0 0 8px;font-size:14px">20 mješovitih pitanja iz područja koja odabereš: prepoznavanje na modelu, polazište i hvatište, oznake na kostima, regije i klinika. Na kraju vidiš rezultat po područjima.</p>
   <div class="qchips">${[...areas.map(T=>[T[0],T[1]]),...Object.entries(XA).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button data-mx="${k}" aria-pressed="${mixSel.has(k)}">${esc(n)}</button>`).join('')}</div>
   <div class="row"><button class="pri" id="qmix">Započni kolokvij</button></div></div>`;
  el.innerHTML=head+areas.map(([id,n,k])=>{const it=items(id),bad=it.filter(x=>miss[x.lat]).length;
@@ -2019,7 +2065,7 @@ function renderQ(){const el=$('#qlist');if(!el||!Object.keys(ANAT.m).length)retu
  $$('#qlist [data-qr]').forEach(b=>b.onclick=()=>startRecog(b.dataset.qr));$$('#qlist [data-qf]').forEach(b=>b.onclick=()=>startRecog(b.dataset.qf,true));$$('#qlist [data-qt]').forEach(b=>b.onclick=()=>startText(b.dataset.qt));
  $$('#qlist [data-mx]').forEach(b=>b.onclick=()=>{const k=b.dataset.mx;mixSel.has(k)?mixSel.delete(k):mixSel.add(k);store.set('t3d-mixsel',[...mixSel]);b.setAttribute('aria-pressed',mixSel.has(k))});
  $('#qmix').onclick=()=>{if(!mixSel.size){alertQ('Odaberi barem jedno područje.');return}startQuiz({mode:'mix',t:'mix',max:20,by:{}})};
- $('#qmiss')&&($('#qmiss').onclick=()=>startRecog('miss'));$('#qreset')&&($('#qreset').onclick=()=>{if(confirm('Obrisati statistiku i popis promašenih?')){store.set('t3d-stat',{});store.set('t3d-miss',{});renderQ()}});
+ $('#qmiss')&&($('#qmiss').onclick=()=>startQuiz({mode:'srs',t:'srs',queue:srsDue().slice(0,30)}));$$('#qlist [data-kol]').forEach(b=>b.onclick=()=>startQuiz({mode:'mix',t:'kol',max:20,by:{},kol:KOL.find(k=>k.id==b.dataset.kol)}));$('#qreset')&&($('#qreset').onclick=()=>{if(confirm('Obrisati statistiku, ponavljanje i rezultate kolokvija?')){store.set('t3d-stat',{});store.set('t3d-miss',{});store.set('t3d-srs',{});store.set('t3d-kol',{});renderQ()}});
  $('#qlr').onclick=()=>startQuiz({mode:'lmkR',t:'oznake'});$('#qlf').onclick=()=>startQuiz({mode:'lmkF',t:'oznake',find:true});
  $('#qtp').onclick=()=>startQuiz({mode:'topo',t:'regije'});$('#qkl').onclick=()=>startQuiz({mode:'klin',t:'klinika'})}
 function alertQ(m){const b=$('#qmix');b.textContent=m;setTimeout(()=>b.textContent='Započni kolokvij',1800)}
@@ -2032,6 +2078,7 @@ function startQuiz(o){location.hash='atlas';torsoOff(true);secOff(true);lmkClear
   quiz=q;nextQ()},80)}
 const qbar=q=>`<div class="qbar"><span>Pitanje <b>${q.n+1}</b>${q.max?` / ${q.max}`:''} · točno <b>${q.ok}</b></span><button id="qend" style="min-height:36px">Završi</button></div>`;
 function qDone(good,area,lat){qCount();const q=quiz;q.n++;if(good)q.ok++;if(q.mode=='mix'){const b=q.by[area]=q.by[area]||{n:0,ok:0};b.n++;if(good)b.ok++}
+ if(q.mode=='srs'&&!good)q.queue.splice(Math.min(3,q.queue.length),0,q.key);
  if(lat)mark(lat,good,area);else stat(area,good);hap(good?'LIGHT':'HEAVY')}
 function nextBtn(){return `<div class="acts"><button class="pri" id="qnx">${quiz.max&&quiz.n>=quiz.max?'Rezultat':'Dalje'}</button></div>`}
 function wireNext(){$('#qnx').onclick=()=>{if(quiz.max&&quiz.n>=quiz.max)endQuiz();else nextQ()};setSheetH()}
@@ -2046,6 +2093,7 @@ function sheetMC({h,p,opts,right,ex,area,lat,model}){const q=quiz;if(!model){res
   $('#qfb').innerHTML=(ex?`<div class="stu"><div><b>${good?'Točno':'Objašnjenje'}</b><span>${ex}</span></div></div>`:'')+nextBtn();wireNext()});
  setSheetH()}
 function nextQ(){const q=quiz;if(!q)return;q.done=false;if(!qLimitOk()){quiz=null;focusSet=null;apply();$('#sc').innerHTML=`<h2 style="font-size:20px">Današnjih ${QLIM} besplatnih pitanja je iskorišteno</h2><p class="hint">Sutra opet dobivaš ${QLIM} pitanja. S Pro verzijom vježbaš bez ograničenja i dobivaš probni kolokvij, klinička pitanja, pronalaženje na modelu i napredak po područjima.</p><div class="acts"><button class="pri" id="qpro">Otključaj Pro – ${esc(PRICE)}</button><button id="qback">Natrag na Ispit</button></div>`;$('#qpro').onclick=proOpen;$('#qback').onclick=()=>{location.hash='ispit';sheetEmpty();renderQ()};setSheetH();return}
+ if(q.mode=='srs')return askSrs();if(q.kol)return askKol();
  if(q.mode=='mix'){const A=[...mixSel],a=A[Math.random()*A.length|0];q.area=a;
   if(a=='klinika')return askKlin(a);if(a=='regije')return askTopo(a);if(a=='oznake'){q.lm=q.lm||(()=>{const L=lmkAll();return LMK.filter(l=>L[l[2]])})();return askLmkR(a)}
   const L=items(a).filter(present);if(!L.length)return askKlin('klinika');const it=pickW(L);it.area=a;
@@ -2053,9 +2101,9 @@ function nextQ(){const q=quiz;if(!q)return;q.done=false;if(!qLimitOk()){quiz=nul
  if(q.mode=='klin')return askKlin('klinika');if(q.mode=='topo')return askTopo('regije');if(q.mode=='lmkR')return askLmkR('oznake');if(q.mode=='lmkF')return askLmkF();
  const it=pickW(q.list.filter(x=>x!==q.last));q.last=it;
  if(q.mode=='find')return nextFind(it);return askRecog(it,it.area||q.t)}
-function askKlin(a){const q=quiz;q.kl=q.kl||shuf(KLIN.map((_,i)=>i));if(!q.kl.length)q.kl=shuf(KLIN.map((_,i)=>i));const k=KLIN[q.kl.pop()];
+function askKlin(a,rg){const q=quiz,all=()=>shuf(KLIN.map((_,i)=>i).filter(i=>!rg||KLIN[i][0]==rg));q.kl=q.kl||all();if(!q.kl.length)q.kl=all();const k=KLIN[q.kl.pop()];
  sheetMC({h:'Klinička anatomija · '+({ruka:'gornji ud',noga:'donji ud',glava:'glava i vrat',trup:'trup'}[k[0]]),p:esc(k[1]),opts:k[2],right:0,ex:esc(k[3]),area:a})}
-function askTopo(a){const ids=Object.keys(TOPQ),id=ids[Math.random()*ids.length|0],t=TOPO.find(x=>x.id==id),Q=TOPQ[id],g=Math.random()<.4,arr=g?Q.g:Q.s,right=arr[Math.random()*arr.length|0];
+function askTopo(a,only){const ids=Object.keys(TOPQ),own=only||ids,id=own[Math.random()*own.length|0],t=TOPO.find(x=>x.id==id),Q=TOPQ[id],g=Math.random()<.4,arr=g?Q.g:Q.s,right=arr[Math.random()*arr.length|0];
  const pool=shuf([...new Set(ids.filter(x=>x!=id).flatMap(x=>g?TOPQ[x].g:TOPQ[x].s))].filter(v=>!Q.s.includes(v)&&!Q.g.includes(v))).slice(0,3);
  sheetMC({h:'Topografske regije',p:g?`Što čini granicu ili zid: <b>${esc(t.n)}</b> <i>(${esc(t.lat)})</i>?`:`Što se nalazi u regiji: <b>${esc(t.n)}</b> <i>(${esc(t.lat)})</i>?`,opts:[right,...pool],right:0,ex:esc(g?t.gt:'Sadržaj: '+t.st),area:a})}
 function askField(it,a){const f=shuf(['o','i','n','f'])[0],right=it.d[f];if(!right)return askRecog(it,a);const L=items(a),others=shuf([...new Set(L.filter(x=>x!==it).map(x=>x.d[f]).filter(v=>v&&v!==right))]).slice(0,3);if(others.length<3)return askRecog(it,a);
@@ -2081,7 +2129,7 @@ function lev(a,b){if(a==b)return 0;const m=a.length,n=b.length;if(!m||!n)return 
 function typMatch(v,it){const u=tnorm(v);if(!u)return 0;const C=[it.lat,hrOf(it),...(it.alt||[])].map(tnorm).filter(Boolean);let best=99;for(const c of C){if(c==u)return 2;best=Math.min(best,lev(u,c))}
  const L=Math.max(...C.map(c=>c.length));return best<=Math.max(1,Math.floor(L/7))?1:0}
 // oznake na kostima
-function lmkSet(){const q=quiz;q.lmq=q.lmq&&q.lmq.length?q.lmq:shuf(q.lm.slice());return q.lmq.pop()}
+function lmkSet(){const q=quiz;if(q.one){const l=q.one;q.one=null;return l}q.lmq=q.lmq&&q.lmq.length?q.lmq:shuf(q.lm.slice());return q.lmq.pop()}
 function askLmkR(a){const q=quiz,l=lmkSet(),bp=lmkBone(l[0],l[1]);resetModel(['bone']);focusSet=new Set([bp.id]);apply();lmkShow([l[2]],l[2]);
  const same=shuf(q.lm.filter(x=>x[0]==l[0]&&x!==l)),oth=shuf(q.lm.filter(x=>x[0]!=l[0])),opts=[l,...same,...oth].slice(0,4);
  sheetMC({h:'Oznake na kostima · '+(bp.hr||bp.lat||''),p:'Kako se zove označeno mjesto (crvena točka)?',opts:opts.map(x=>x[3]+' · '+x[4]),right:0,ex:esc(l[5]),area:a,lat:'lmk:'+l[2],model:true});
@@ -2107,9 +2155,9 @@ function answerFind(id,near){const q=quiz,it=q.cur;if(!it||q.done)return;q.done=
  const wrong=id&&!good?P[id]:null;
  $('#qfb').innerHTML=`<p style="font-weight:700;color:${good?'var(--ok)':'var(--no)'};margin:8px 0 4px">${good?'Točno!':id?'Nije to.':'Evo gdje je.'}</p>${wrong?`<p class="hint" style="margin:0">Dodirnuo si: <i>${esc(wrong.lat||wrong.hr)}</i></p>`:''}${it.d.fn?`<div class="stu"><div><b>${FN[it.t]||'Opis'}</b><span>${esc(it.d.fn)}</span></div></div>`:it.d.o?`<div class="stu"><div><b>Polazište</b><span>${esc(it.d.o)}</span></div><div><b>Hvatište</b><span>${esc(it.d.i)}</span></div></div>`:''}${nextBtn()}`;
  wireNext();requestAnimationFrame(()=>focusOn(ids))}
-function endQuiz(){const q=quiz;quiz=null;focusSet=null;lmkShow(null);apply();
+function endQuiz(){const q=quiz;if(q.kol&&q.n>=q.max){const R=store.get('t3d-kol',{}),v=Math.round(100*q.ok/q.n),o=R[q.kol.id]||{best:0,n:0};R[q.kol.id]={best:Math.max(o.best,v),last:v,n:o.n+1};store.set('t3d-kol',R)}quiz=null;focusSet=null;lmkShow(null);apply();
  const by=q.mode=='mix'?Object.entries(q.by).map(([a,s])=>`<div><b>${esc(areaN(a))}</b><span>${s.ok} / ${s.n} točno</span></div>`).join(''):'';
- $('#sc').innerHTML=`<h2 style="font-size:22px">Rezultat: ${q.ok} / ${q.n}${q.n?` <small style="color:var(--mute);font-size:16px">(${Math.round(100*q.ok/q.n)} %)</small>`:''}</h2>${by?`<div class="stu">${by}</div>`:''}<p class="hint">Strukture koje si pogriješio pojavljivat će se češće. Napredak po područjima vidiš na kartici Ispit.</p><div class="acts"><button class="pri" id="qagain">Još jednom</button><button id="qback">Natrag na Ispit</button></div>`;
+ $('#sc').innerHTML=`${q.kol?`<p class="qk">Kolokvij: ${esc(q.kol.n)}</p>`:q.mode=='srs'?'<p class="qk">Ponavljanje za danas</p>':''}<h2 style="font-size:22px">Rezultat: ${q.ok} / ${q.n}${q.n?` <small style="color:var(--mute);font-size:16px">(${Math.round(100*q.ok/q.n)} %)</small>`:''}</h2>${by?`<div class="stu">${by}</div>`:''}${q.kol&&q.n>=q.max?`<p class="hint">${q.ok/q.n>=.6?'Prošao si (prag je 60 %).':'Za prolaz treba 60 %. Ponovi gradivo pa pokušaj opet.'}</p>`:''}<p class="hint">Što si pogriješio, čeka te u ponavljanju za danas, a točne odgovore app ponovno pita za nekoliko dana.</p><div class="acts"><button class="pri" id="qagain">Još jednom</button><button id="qback">Natrag na Ispit</button></div>`;
  $('#qagain').onclick=()=>{const {mode,t,find,list,max}=q;startQuiz({mode,t,find,list,max,by:{}})};$('#qback').onclick=()=>{location.hash='ispit';sheetEmpty();renderQ()};setSheetH()}
 
 function startText(t){const L=items(t),d=$('#dq');let n=0,ok=0;
@@ -2125,7 +2173,7 @@ function startText(t){const L=items(t),d=$('#dq');let n=0,ok=0;
  if(!d.open)d.showModal();next()}
 function route(){const h=location.hash.slice(1),v=['problemi','vjezbe','ispit'].includes(h)?h:'atlas';
  $$('[data-view]').forEach(s=>s.classList.toggle('hide',s.dataset.view!=v));$$('nav a').forEach(a=>a.dataset.v==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#foot').classList.toggle('hide',v=='atlas');scrollTo(0,0);if(v=='atlas'){size();need=true}}
+ $('#foot').classList.toggle('hide',v=='atlas');scrollTo(0,0);if(v=='atlas'){size();need=true}if(v=='ispit'&&meshes.length)renderQ()}
 addEventListener('hashchange',route);route();
 renderEx();renderPb();
 window.FSEX=sex;load(sex).catch(err=>{$('#pt').textContent='Model se nije učitao: '+err.message;console.error(err)});
