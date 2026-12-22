@@ -1,8 +1,8 @@
 // Service worker: sve datoteke aplikacije spremaju se za rad bez interneta.
-const CACHE = 'tijelo3d-v29';
+const CACHE = 'tijelo3d-v32';
 const FILES = ['./', './index.html', './manifest.webmanifest', './fonts.css', './anat.json', './parts_m.json', './parts_f.json', './body_m.js', './body_f.js',
   './lib/three.module.min.js', './lib/addons/loaders/GLTFLoader.js', './lib/addons/utils/BufferGeometryUtils.js', './lib/addons/controls/OrbitControls.js',
-  './lib/addons/libs/meshopt_decoder.module.js', './icon-192.png', './icon-512.png'];
+  './lib/addons/libs/meshopt_decoder.module.js', './icon-192.png', './icon-512.png', './privatnost.html', './uvjeti.html', './licence.html'];
 // sličice kartica: spremaju se u pozadini, ne zadržavaju instalaciju
 const SLIKE = [];
 for (const x of ['m', 'f']) {
