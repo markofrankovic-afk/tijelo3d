@@ -1626,7 +1626,7 @@ function torsoSheet(){const L=torso.lay,ch=(k,n,on)=>`<button data-tz="${k}" ari
  $('#tzx').onclick=()=>torsoOff();setSheetH()}
 // ---------- spremljeni pogledi ----------
 const NATIVE=!!(window.Capacitor?.isNativePlatform?.());
-const APPV='0.8',AUTHOR_MAIL='marko.frankovic@gmail.com';
+const APPV='0.8.1',AUTHOR_MAIL='marko.frankovic@gmail.com';
 // ---------- Pro (jednokratna kupnja preko Google Playa) ----------
 const PRO_ID='tijelo3d_pro',FREE_EX=new Set(['brada','kruzenje','macka','piriformis','koljeno','list','zapesce','disanje']),FREE_KR=new Set(['lakat','rame','medianus']),FREE_L=new Set(['muscle','bone','organ']),FREE_QK=new Set(['m','b']),QLIM=10;
 let PRO=NATIVE?!!(store.get('t3d-pro',false)||(window.T3D_DEV&&store.get('t3d-devpro',true))):!(window.T3D_WEB||/[?&]free=1/.test(location.search)),PRICE='7,99 €';
